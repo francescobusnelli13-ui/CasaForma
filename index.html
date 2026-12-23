@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CasaForma — Progetta la tua casa</title>
+<style>
+:root{--ink:#17212b;--muted:#667482;--line:#e4e9ee;--bg:#f5f7f9;--blue:#245bdb;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#101b2a;color:white;padding:22px max(5vw,20px);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:1.45rem;font-weight:800;letter-spacing:-.04em}.logo span{color:#8fb2ff}
+nav a{color:#dce6f5;text-decoration:none;margin-left:18px;font-size:.95rem}
+.hero{padding:64px max(5vw,20px);background:linear-gradient(120deg,#13243b,#245bdb);color:white}
+.hero h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.05;max-width:760px;margin:0 0 18px;letter-spacing:-.04em}
+.hero p{max-width:650px;color:#e3ebff;font-size:1.1rem}
+.wrap{max-width:1120px;margin:auto;padding:32px 20px}
+section{scroll-margin-top:20px}.section-title{font-size:1.8rem;letter-spacing:-.03em;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 18px #17212b08}
+.card h3{margin:0 0 8px}.muted{color:var(--muted)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.8fr);gap:18px}
+canvas{width:100%;height:390px;display:block;background:#fff;border:1px solid var(--line);border-radius:12px;touch-action:none}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button,.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:white;font-weight:650;cursor:pointer}
+button.secondary{background:#edf1f7;color:#233247;border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:white;margin:5px 0 12px}
+label{font-weight:650;font-size:.9rem}
+.stat{font-size:1.5rem;font-weight:800}.tag{display:inline-block;background:#eaf0ff;color:#214eb6;padding:4px 9px;border-radius:99px;font-size:.8rem;font-weight:700}
+#preview{width:100%;height:250px;border-radius:12px;background:linear-gradient(#e9f1fb,#f9fbfd);display:grid;place-items:center;overflow:hidden}
+.house{width:70%;height:65%;border:5px solid #53677e;background:#d9e5f2;display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;transform:perspective(500px) rotateX(8deg)}
+.room{background:#f8f2e8;border:2px solid #9aabbb;display:grid;place-items:center;color:#43566a;font-size:.8rem}
+footer{padding:30px 20px;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}nav a{margin:0 10px 0 0}canvas{height:320px}}
+</style>
+</head>
+<body>
+<header><div class="logo">Casa<span>Forma</span></div><nav><a href="#progetta">Progetta</a><a href="#strumenti">Strumenti</a><a href="#piani">Piani</a></nav></header>
+<div class="hero"><span class="tag">IL TUO SPAZIO, LA TUA IDEA</span><h1>Immagina. Progetta. Vivi.</h1><p>Un prototipo per sperimentare la progettazione di una casa: disegna ambienti, organizza gli spazi e prova alcune simulazioni.</p><a class="btn" href="#progetta" style="display:inline-block;text-decoration:none">Inizia a progettare</a></div>
+<main>
+<section class="wrap" id="progetta"><h2 class="section-title">Il tuo progetto</h2><p class="sub">Disegna le stanze trascinando il dito o il mouse sul foglio. Ogni rettangolo rappresenta una stanza.</p>
+<div class="workspace"><div class="card"><div class="controls"><button id="draw">Disegna stanza</button><button class="secondary" id="undo">Annulla</button><button class="secondary" id="clear">Pulisci</button><button class="secondary" id="save">Salva sul dispositivo</button></div><canvas id="plan" width="900" height="560" aria-label="Area di disegno planimetria"></canvas><p class="muted" id="msg">Trascina per disegnare una stanza.</p></div>
+<div class="card"><h3>Anteprima 3D concettuale</h3><div id="preview"><div class="house"><div class="room">Zona giorno</div><div class="room">Camera</div><div class="room">Studio</div><div class="room">Bagno</div></div></div><p class="muted">Questa anteprima è illustrativa: non è ancora un modello 3D navigabile.</p><label for="scenario">Scenario abitativo</label><select id="scenario"><option>Casa per una persona</option><option>Coppia che lavora da casa</option><option>Famiglia con bambini</option><option>Esigenze che cambiano nel tempo</option></select><p id="scenarioText" class="muted">Organizza uno spazio semplice e flessibile.</p></div></div>
+</section>
+<section class="wrap" id="strumenti"><h2 class="section-title">Strumenti per immaginare meglio</h2><p class="sub">Funzioni dimostrative che potremo sviluppare nelle prossime versioni.</p><div class="grid">
+<div class="card"><h3>☀️ Luce naturale</h3><label for="hour">Orario simulato</label><input id="hour" type="range" min="6" max="20" value="12"><div class="stat" id="hourValue">12:00</div><p class="muted">Anteprima indicativa dell'orario, non calcolo solare geolocalizzato.</p></div>
+<div class="card"><h3>🛋️ Arredamento</h3><label for="furniture">Elemento da aggiungere alla lista</label><select id="furniture"><option>Divano</option><option>Tavolo</option><option>Letto</option><option>Scrivania</option><option>Armadio</option></select><button id="addFurniture">Aggiungi</button><ul id="furnitureList"></ul></div>
+<div class="card"><h3>🧱 Materiali e costi</h3><label for="area">Superficie indicativa (m²)</label><input id="area" type="number" min="1" value="80"><label for="cost">Costo ipotetico al m² (€)</label><input id="cost" type="number" min="0" value="35"><div class="stat" id="estimate">2.800 €</div><p class="muted">Stima di esempio modificabile, non preventivo professionale.</p></div>
+<div class="card"><h3>📅 Casa nel tempo</h3><p class="muted">Confronta mentalmente le esigenze di oggi con quelle future: lavoro da casa, ospiti, famiglia o accessibilità.</p><span class="tag">Funzione in sviluppo</span></div>
+</div></section>
+<section class="wrap" id="piani"><h2 class="section-title">Un progetto in evoluzione</h2><p class="sub">I piani qui sotto sono soltanto esempi grafici: non è possibile acquistare o sottoscrivere nulla.</p><div class="grid"><div class="card"><h3>Base</h3><div class="stat">Gratis</div><p class="muted">Esplora il prototipo e prova gli strumenti dimostrativi.</p></div><div class="card"><h3>Plus</h3><div class="stat">5 €/anno</div><p class="muted">Prezzo ipotetico, non attivo.</p></div><div class="card"><h3>Studio</h3><div class="stat">10 €/anno</div><p class="muted">Prezzo ipotetico, non attivo.</p></div></div></section>
+</main>
+<footer><strong>CasaForma</strong> — Prototipo dimostrativo ideato e sviluppato con supporto di strumenti di intelligenza artificiale.<br>Non è uno strumento professionale per progetti esecutivi, verifiche edilizie o preventivi certificati.</footer>
+<script>
+const c=document.getElementById('plan'),ctx=c.getContext('2d');let rooms=[],start=null,current=null;
+function draw(){ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.strokeStyle='#edf1f5';ctx.lineWidth=1;for(let x=0;x<c.width;x+=30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,c.height);ctx.stroke()}for(let y=0;y<c.height;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(c.width,y);ctx.stroke()}[...rooms,...(current?[current]:[])].forEach((r,i)=>{ctx.fillStyle=i%2?'#dce9ff':'#e4f1e8';ctx.fillRect(r.x,r.y,r.w,r.h);ctx.strokeStyle='#315b91';ctx.lineWidth=5;ctx.strokeRect(r.x,r.y,r.w,r.h);ctx.fillStyle='#20344b';ctx.font='20px system-ui';ctx.fillText('Stanza '+(i+1),r.x+10,r.y+28)})}
+function pos(e){const b=c.getBoundingClientRect();return{x:(e.clientX-b.left)*c.width/b.width,y:(e.clientY-b.top)*c.height/b.height}}
+c.addEventListener('pointerdown',e=>{start=pos(e);current={x:start.x,y:start.y,w:0,h:0};c.setPointerCapture(e.pointerId);draw()});
+c.addEventListener('pointermove',e=>{if(!start)return;let p=pos(e);current={x:Math.min(start.x,p.x),y:Math.min(start.y,p.y),w:Math.abs(p.x-start.x),h:Math.abs(p.y-start.y)};draw()});
+c.addEventListener('pointerup',()=>{if(current&&current.w>12&&current.h>12)rooms.push(current);current=null;start=null;draw();document.getElementById('msg').textContent=rooms.length+' stanza/e disegnate.'});
+document.getElementById('undo').onclick=()=>{rooms.pop();draw()};document.getElementById('clear').onclick=()=>{rooms=[];draw();document.getElementById('msg').textContent='Planimetria pulita.'};
+document.getElementById('save').onclick=()=>{localStorage.setItem('casaforma-rooms',JSON.stringify(rooms));document.getElementById('msg').textContent='Progetto salvato su questo dispositivo.'};
+try{rooms=JSON.parse(localStorage.getItem('casaforma-rooms')||'[]')}catch(e){}draw();
+document.getElementById('hour').oninput=e=>document.getElementById('hourValue').textContent=String(e.target.value).padStart(2,'0')+':00';
+document.getElementById('scenario').onchange=e=>{const t={'Casa per una persona':'Organizza uno spazio semplice e flessibile.','Coppia che lavora da casa':'Valuta una zona tranquilla per lavorare.','Famiglia con bambini':'Prevedi spazi condivisi e percorsi comodi.','Esigenze che cambiano nel tempo':'Pensa a stanze che possano cambiare funzione.'};document.getElementById('scenarioText').textContent=t[e.target.value]};
+document.getElementById('addFurniture').onclick=()=>{const li=document.createElement('li');li.textContent=document.getElementById('furniture').value;document.getElementById('furnitureList').appendChild(li)};
+function estimate(){let a=Number(document.getElementById('area').value)||0,k=Number(document.getElementById('cost').value)||0;document.getElementById('estimate').textContent=(a*k).toLocaleString('it-IT',{maximumFractionDigits:0})+' €'}document.getElementById('area').oninput=estimate;document.getElementById('cost').oninput=estimate;estimate();
+</script>
+</body></html>
